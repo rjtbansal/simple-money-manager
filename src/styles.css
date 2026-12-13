@@ -10,7 +10,7 @@
 
 body { margin: 0; }
 
-button, input { font: inherit; }
+button, input, select { font: inherit; }
 
 button { cursor: pointer; }
 
@@ -41,9 +41,9 @@ button { cursor: pointer; }
 }
 
 .masthead-inner {
-  display: flex;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
   align-items: center;
-  justify-content: space-between;
   gap: 1rem;
   padding-block: 4.25rem 6.125rem;
 }
@@ -110,12 +110,61 @@ h1 {
   font-weight: 720;
 }
 
+.month-picker { min-width: 0; }
+
+.month-label {
+  display: block;
+  margin-bottom: 0.375rem;
+  color: #d3e0f1;
+  font-size: 0.875rem;
+  font-weight: 650;
+}
+
+.month-controls { display: flex; gap: 0.5rem; }
+
+.month-select { position: relative; }
+
+.month-select::after {
+  position: absolute;
+  top: 50%;
+  right: 0.875rem;
+  width: 0.4375rem;
+  height: 0.4375rem;
+  border-right: 2px solid #d3e0f1;
+  border-bottom: 2px solid #d3e0f1;
+  pointer-events: none;
+  transform: translateY(-70%) rotate(45deg);
+  content: "";
+}
+
+.month-controls select, .month-controls input {
+  min-height: 2.625rem;
+  border: 1px solid #ffffff52;
+  border-radius: 0.625rem;
+  padding: 0.5rem 0.75rem;
+  background: #ffffff12;
+  color: #fff;
+  color-scheme: dark;
+}
+
+.month-controls select {
+  width: 8.125rem;
+  appearance: none;
+  cursor: pointer;
+  padding-right: 1.875rem;
+}
+
+.month-controls input { width: 4.125rem; text-align: center; font-variant-numeric: tabular-nums; }
+
+.month-controls :focus-visible { outline: 2px solid #a5ead2; outline-offset: 2px; }
+
 .balance-summary {
   display: grid;
   justify-items: end;
+  justify-self: end;
   row-gap: 0.375rem;
   min-width: 0;
-  max-width: 50%;
+  max-width: 100%;
 }
 
 .balance-label {
@@ -413,6 +462,8 @@ output {
 @media (max-width: 54rem) {
   .layout { width: calc(100% - 3rem); }
   .ledger { --card-padding: 1.125rem; }
+  .masthead-inner { grid-template-columns: minmax(0, 1fr) auto; }
+  .month-picker { grid-column: 1 / -1; grid-row: 2; }
 }
 
 @media (max-width: 46rem) {
@@ -421,11 +472,13 @@ output {
 }
 
 @media (max-width: 34rem) {
-  .masthead-inner { align-items: stretch; flex-direction: column; gap: 1.125rem; }
+  .masthead-inner { grid-template-columns: minmax(0, 1fr); gap: 1.125rem; }
+  .month-picker { grid-column: auto; grid-row: auto; }
   .balance-summary {
     grid-template-columns: auto minmax(0, 1fr);
     align-items: center;
     justify-items: start;
+    justify-self: stretch;
     gap: 0.75rem;
     max-width: none;
     border-top: 1px solid #ffffff30;

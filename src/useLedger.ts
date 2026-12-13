@@ -1,4 +1,5 @@
-import { useLayoutEffect, useState } from 'react';
+import { useLayoutEffect, useMemo, useState } from 'react';
+import { legacyLedgerKeys, rememberLegacyMonth } from './months';
 
 export type LedgerKind = 'income' | 'expenses';
 export type EntryDraft = { description: string; amount: string };
@@ -20,11 +21,11 @@ function readDraft(value: unknown, index: number): Entry {
   };
 }
 
-function loadLedger(key: string): LedgerState {
+function loadLedger(key: string, legacyKey: string | null): LedgerState {
   const initial: LedgerState = { entries: [readDraft(null, 0)], edited: false, storageFailed: false };
   let saved: string | null;
   try {
-    saved = localStorage.getItem(key);
+    saved = localStorage.getItem(key) ?? (legacyKey ? localStorage.getItem(legacyKey) : null);
   } catch {
     return { ...initial, storageFailed: true };
   }
@@ -37,8 +38,9 @@ function loadLedger(key: string): LedgerState {
   }
 }
 
-function saveLedger(key: string, entries: Entry[]): boolean {
+function saveLedger(key: string, entries: Entry[], legacyMonth: string | null): boolean {
   try {
+    if (legacyMonth) rememberLegacyMonth(legacyMonth);
     const drafts = entries.map(({ description, amount }) => ({ description, amount }));
     localStorage.setItem(key, JSON.stringify(drafts));
     return true;
@@ -47,20 +49,31 @@ function saveLedger(key: string, entries: Entry[]): boolean {
   }
 }
 
-export function useLedger(kind: LedgerKind) {
-  const key = `money-manager:v1:${kind}`;
-  const [state, setState] = useState(() => loadLedger(key));
-  const { entries, edited, storageFailed } = state;
+export function useLedger(kind: LedgerKind, month: string, legacyMonth: string | null) {
+  const key = `money-manager:v2:${month}:${kind}`;
+  const legacyKey = month === legacyMonth ? legacyLedgerKeys[kind] : null;
+  const [months, setMonths] = useState<Partial<Record<string, LedgerState>>>({});
+  const stored = useMemo(() => loadLedger(key, legacyKey), [key, legacyKey]);
+  const active = months[month] ?? stored;
+  const { entries, edited } = active;
 
   useLayoutEffect(() => {
     if (!edited) return;
-    const failed = !saveLedger(key, entries);
-    setState(current => current.storageFailed === failed ? current : { ...current, storageFailed: failed });
-  }, [key, entries, edited]);
+    const failed = !saveLedger(key, entries, legacyMonth);
+    setMonths(current => {
+      const saved = current[month];
+      if (saved?.entries !== entries || (failed && saved.storageFailed)) return current;
+      return { ...current, [month]: { entries, edited: failed, storageFailed: failed } };
+    });
+  }, [key, month, entries, edited, legacyMonth]);
 
   const update: UpdateEntries = revise => {
-    setState(current => ({ ...current, entries: revise(current.entries), edited: true }));
+    setMonths(current => {
+      const draft = current[month] ?? stored;
+      return { ...current, [month]: { ...draft, entries: revise(draft.entries), edited: true } };
+    });
   };
 
+  const storageFailed = active.storageFailed || Object.values(months).some(draft => draft?.storageFailed);
   return { entries, storageFailed, update };
 }
