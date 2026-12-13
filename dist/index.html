@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en-CA">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta name="description" content="A simple ledger for income and expenses in Canadian dollars.">
+  <title>Money Manager</title>
+  <link rel="stylesheet" href="./styles.css">
+  <script src="./app.js" defer></script>
+</head>
+<body>
+  <header class="masthead">
+    <div class="masthead-inner layout">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true"><span class="wallet-icon"></span></span>
+        <h1>Money Manager</h1>
+      </div>
+      <span class="currency" aria-label="Canadian dollars">CAD</span>
+    </div>
+  </header>
+
+  <main class="layout">
+    <div class="ledgers">
+      <section class="ledger income" aria-labelledby="income-title" data-ledger="income">
+        <header class="ledger-header">
+          <div class="ledger-heading">
+            <span class="ledger-icon" aria-hidden="true"></span>
+            <h2 id="income-title">Income</h2>
+          </div>
+          <button class="add-button" type="button" data-add>
+            <span class="plus-icon" aria-hidden="true"></span> Add income
+          </button>
+        </header>
+        <div class="ledger-content">
+          <div class="columns" aria-hidden="true">
+            <span>Income Source</span>
+            <span>CA $ amount</span>
+          </div>
+          <div class="entries" data-entries></div>
+          <p class="empty-state" data-empty hidden>No income entries</p>
+        </div>
+        <div class="ledger-total">
+          <span id="income-total">Total income</span>
+          <output aria-labelledby="income-total" data-total>$0.00</output>
+        </div>
+      </section>
+
+      <section class="ledger expenses" aria-labelledby="expenses-title" data-ledger="expenses">
+        <header class="ledger-header">
+          <div class="ledger-heading">
+            <span class="ledger-icon" aria-hidden="true"></span>
+            <h2 id="expenses-title">Expenses</h2>
+          </div>
+          <button class="add-button" type="button" data-add>
+            <span class="plus-icon" aria-hidden="true"></span> Add expense
+          </button>
+        </header>
+        <div class="ledger-content">
+          <div class="columns" aria-hidden="true">
+            <span>Expense</span>
+            <span>CA $ amount</span>
+          </div>
+          <div class="entries" data-entries></div>
+          <p class="empty-state" data-empty hidden>No expense entries</p>
+        </div>
+        <div class="ledger-total">
+          <span id="expenses-total">Total expenses</span>
+          <output aria-labelledby="expenses-total" data-total>$0.00</output>
+        </div>
+      </section>
+    </div>
+
+    <p class="storage-note" role="status">
+      <span class="device-icon" aria-hidden="true"></span>
+      <span data-storage-note>Entries are saved in this browser.</span>
+    </p>
+    <noscript><p>Enable JavaScript to enter amounts and calculate totals.</p></noscript>
+  </main>
+
+  <template id="entry-template">
+    <div class="entry">
+      <input type="text" autocomplete="off" data-description>
+      <input type="text" inputmode="decimal" placeholder="$ amount" autocomplete="off" data-amount>
+      <button class="remove-button" type="button" data-remove>
+        <span class="remove-icon" aria-hidden="true"></span>
+      </button>
+      <p class="amount-error" hidden>Enter a dollar amount with up to two decimal places.</p>
+    </div>
+  </template>
+</body>
+</html>
