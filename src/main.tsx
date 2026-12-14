@@ -2,7 +2,7 @@ import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
 import { App } from './App';
 import { loadMonthSettings } from './months';
-import './styles.css';
+import './styles/global.scss';
 
 const monthSettings = loadMonthSettings();
 

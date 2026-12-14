@@ -1,0 +1,20 @@
+$compact: 54rem;
+$single-column: 46rem;
+$narrow: 26rem;
+
+@mixin page-width {
+  width: min(72rem, calc(100% - 5rem));
+  margin-inline: auto;
+
+  @media (max-width: $compact) { width: calc(100% - 3rem); }
+  @media (max-width: $narrow) { width: calc(100% - 2rem); }
+}
+
+@mixin currency-amount {
+  max-width: 100%;
+  margin-left: auto;
+  overflow-wrap: anywhere;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.035em;
+}

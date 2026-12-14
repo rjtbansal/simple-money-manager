@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import styles from './MonthPicker.module.scss';
 
 const monthNames = [
   'January', 'February', 'March', 'April', 'May', 'June',
@@ -21,10 +22,10 @@ export function MonthPicker({ selectedMonth, onChange }: MonthPickerProps) {
   }
 
   return (
-    <div className="month-picker">
-      <label className="month-label" htmlFor="month-select">Month</label>
-      <div className="month-controls" role="group" aria-label="Reporting period">
-        <span className="month-select">
+    <div>
+      <label className={styles.label} htmlFor="month-select">Month</label>
+      <div className={styles.controls} role="group" aria-label="Reporting period">
+        <span className={styles.monthField}>
           <select id="month-select" value={month} onChange={event => onChange(`${year}-${event.currentTarget.value}`)}>
             {monthNames.map((name, index) => (
               <option value={String(index + 1).padStart(2, '0')} key={name}>{name}</option>

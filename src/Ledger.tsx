@@ -1,6 +1,7 @@
 import { useLayoutEffect, useRef } from 'react';
 import { formatCents, parseCents } from './money';
 import type { Entry, EntryDraft, LedgerKind, UpdateEntries } from './useLedger';
+import styles from './Ledger.module.scss';
 
 const labels = {
   income: { title: 'Income', item: 'income', column: 'Income Source', placeholder: 'Source' },
@@ -44,29 +45,29 @@ export function Ledger({ kind, entries, total, update }: LedgerProps) {
   }
 
   return (
-    <section className={`ledger ${kind}`} aria-labelledby={`${kind}-title`}>
-      <header className="ledger-header">
-        <div className="ledger-heading">
-          <span className="ledger-icon" aria-hidden="true" />
-          <h2 id={`${kind}-title`}>{title}</h2>
+    <section className={`${styles.ledger} ${styles[kind]}`} aria-labelledby={`${kind}-title`}>
+      <header className={styles.header}>
+        <div className={styles.heading}>
+          <span className={styles.icon} aria-hidden="true" />
+          <h2 className={styles.title} id={`${kind}-title`}>{title}</h2>
         </div>
-        <button className="add-button" id={addId} type="button" onClick={addRow}>
-          <span className="plus-icon" aria-hidden="true" /> Add {item}
+        <button className={styles.addButton} id={addId} type="button" onClick={addRow}>
+          <span className={styles.plusIcon} aria-hidden="true" /> Add {item}
         </button>
       </header>
-      <div className="ledger-content">
-        <div className="columns" aria-hidden="true">
+      <div className={styles.content}>
+        <div className={styles.columns} aria-hidden="true">
           <span>{column}</span>
           <span>CA $ amount</span>
         </div>
-        <div className="entries">
+        <div className={styles.entries}>
           {entries.map(({ id, description, amount }, index) => {
             const invalid = parseCents(amount) === null;
             const errorId = `${kind}-amount-error-${id}`;
             const number = index + 1;
 
             return (
-              <div className="entry" key={id}>
+              <div className={styles.entry} key={id}>
                 <input
                   id={descriptionId(id)}
                   aria-label={`${column} ${number}`}
@@ -88,23 +89,23 @@ export function Ledger({ kind, entries, total, update }: LedgerProps) {
                   onChange={event => editRow(id, 'amount', event.currentTarget.value)}
                 />
                 <button
-                  className="remove-button"
+                  className={styles.removeButton}
                   aria-label={`Remove ${item} row ${number}`}
                   type="button"
                   onClick={() => removeRow(index)}
                 >
-                  <span className="remove-icon" aria-hidden="true" />
+                  <span className={styles.removeIcon} aria-hidden="true" />
                 </button>
-                {invalid && <p className="amount-error" id={errorId}>Enter a dollar amount with up to two decimal places.</p>}
+                {invalid && <p className={styles.amountError} id={errorId}>Enter a dollar amount with up to two decimal places.</p>}
               </div>
             );
           })}
         </div>
-        {entries.length === 0 && <p className="empty-state">No {item} entries</p>}
+        {entries.length === 0 && <p className={styles.emptyState}>No {item} entries</p>}
       </div>
-      <div className="ledger-total">
+      <div className={styles.total}>
         <span id={`${kind}-total`}>Total {kind}</span>
-        <output aria-labelledby={`${kind}-total`}>{formatCents(total)}</output>
+        <output className={styles.totalValue} aria-labelledby={`${kind}-total`}>{formatCents(total)}</output>
       </div>
     </section>
   );

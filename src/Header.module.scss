@@ -1,0 +1,176 @@
+@use './styles/shared';
+
+$stacked-header: 34rem;
+
+.masthead {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  color: #fff;
+  background: linear-gradient(110deg, #14243e 15%, #203958 100%);
+
+  &::before {
+    position: absolute;
+    z-index: -1;
+    top: -19rem;
+    right: max(-17rem, calc((100vw - 77rem) / 2));
+    width: 42rem;
+    height: 42rem;
+    border-radius: 50%;
+    border: 1px solid #ffffff24;
+    box-shadow: 0 0 0 3.25rem #ffffff08, 0 0 0 6.5rem #ffffff05;
+    content: "";
+  }
+}
+
+.inner {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: center;
+  gap: 1rem;
+  padding-block: 4.25rem 6.125rem;
+  @include shared.page-width;
+
+  @media (max-width: shared.$compact) { grid-template-columns: minmax(0, 1fr) auto; }
+  @media (max-width: shared.$single-column) { padding-block: 2.5rem 4rem; }
+
+  @media (max-width: $stacked-header) {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.125rem;
+  }
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  min-width: 0;
+
+  @media (max-width: shared.$narrow) { gap: 0.625rem; }
+}
+
+.brandMark {
+  width: 3.5rem;
+  height: 3.5rem;
+  flex: none;
+  display: grid;
+  place-items: center;
+  border: 1px solid #99e5cb80;
+  border-radius: 1rem;
+  background: #a5ead2;
+  color: #173b39;
+
+  @media (max-width: shared.$narrow) {
+    width: 2.5rem;
+    height: 2.5rem;
+    border-radius: 0.75rem;
+  }
+}
+
+.walletIcon {
+  position: relative;
+  width: 1.625rem;
+  height: 1.25rem;
+  border: 2px solid currentColor;
+  border-radius: 0.3rem;
+  margin-top: 0.25rem;
+
+  &::before {
+    position: absolute;
+    top: -0.35rem;
+    left: 0.125rem;
+    width: 1rem;
+    height: 0.3rem;
+    border: 2px solid currentColor;
+    border-bottom: 0;
+    border-radius: 0.2rem 0.2rem 0 0;
+    transform: rotate(-12deg);
+    content: "";
+  }
+
+  &::after {
+    position: absolute;
+    right: -0.125rem;
+    top: 0.1875rem;
+    width: 0.5625rem;
+    height: 0.625rem;
+    border: 2px solid currentColor;
+    border-radius: 0.1875rem 0 0 0.1875rem;
+    background: #a5ead2;
+    content: "";
+  }
+}
+
+.title {
+  margin: 0;
+  font-size: clamp(2rem, 4vw, 3rem);
+  line-height: 1.1;
+  letter-spacing: -0.045em;
+  font-weight: 720;
+
+  @media (max-width: shared.$narrow) { font-size: 1.75rem; }
+}
+
+.monthSlot {
+  min-width: 0;
+
+  @media (max-width: shared.$compact) {
+    grid-column: 1 / -1;
+    grid-row: 2;
+  }
+
+  @media (max-width: $stacked-header) {
+    grid-column: auto;
+    grid-row: auto;
+  }
+}
+
+.balanceSummary {
+  display: grid;
+  justify-items: end;
+  justify-self: end;
+  row-gap: 0.375rem;
+  min-width: 0;
+  max-width: 100%;
+
+  @media (max-width: $stacked-header) {
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: center;
+    justify-items: start;
+    justify-self: stretch;
+    gap: 0.75rem;
+    max-width: none;
+    border-top: 1px solid #ffffff30;
+    padding-top: 1rem;
+  }
+}
+
+.balanceLabel {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: #d3e0f1;
+  font-size: 0.875rem;
+  font-weight: 650;
+}
+
+.currency {
+  flex: none;
+  border: 1px solid #ffffff40;
+  border-radius: 100rem;
+  padding: 0.1875rem 0.5rem;
+  color: #edf5ff;
+  background: #ffffff13;
+  font-size: 0.8125rem;
+  font-weight: 650;
+  letter-spacing: 0.07em;
+}
+
+.balanceValue {
+  @include shared.currency-amount;
+  font-size: clamp(1.75rem, 3.4vw, 2.75rem);
+  line-height: 1;
+  font-weight: 700;
+
+  &.negative { color: #ffd0bd; }
+}

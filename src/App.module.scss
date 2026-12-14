@@ -1,0 +1,49 @@
+@use './styles/shared';
+
+.main {
+  position: relative;
+  @include shared.page-width;
+}
+
+.ledgers {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  gap: 1.5rem;
+  margin-top: -3rem;
+
+  @media (max-width: shared.$single-column) {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+    margin-top: -2rem;
+  }
+}
+
+.storageNote {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 1.5rem 0 2.5rem;
+  color: #526178;
+  font-size: 0.875rem;
+}
+
+.deviceIcon {
+  position: relative;
+  width: 0.875rem;
+  height: 0.625rem;
+  flex: none;
+  margin-bottom: 0.1875rem;
+  border: 1px solid currentColor;
+  border-radius: 0.125rem;
+
+  &::after {
+    position: absolute;
+    bottom: -0.25rem;
+    left: 50%;
+    width: 0.5rem;
+    border-bottom: 1px solid currentColor;
+    transform: translateX(-50%);
+    content: "";
+  }
+}
