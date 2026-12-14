@@ -1,5 +1,5 @@
 import { useLayoutEffect, useMemo, useState } from 'react';
-import { legacyLedgerKeys, rememberLegacyMonth } from './months';
+import { legacyLedgerKeys, rememberLegacyMonth } from '../storage/monthSettings';
 
 export type LedgerKind = 'income' | 'expenses';
 export type EntryDraft = { description: string; amount: string; category?: string };

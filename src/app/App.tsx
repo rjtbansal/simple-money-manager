@@ -1,11 +1,11 @@
 import { useState } from 'react';
-import { Header } from './Header';
-import { Ledger } from './Ledger';
-import { totalCents } from './money';
-import { saveSelectedMonth } from './months';
-import type { MonthSettings } from './months';
-import { useExpenseCategories } from './useExpenseCategories';
-import { useLedger } from './useLedger';
+import { Header } from '../components/Header/Header';
+import { Ledger } from '../components/Ledger/Ledger';
+import { useExpenseCategories } from '../hooks/useExpenseCategories';
+import { useLedger } from '../hooks/useLedger';
+import { saveSelectedMonth } from '../storage/monthSettings';
+import type { MonthSettings } from '../storage/monthSettings';
+import { totalCents } from '../utils/money';
 import styles from './App.module.scss';
 
 export function App({ monthSettings }: { monthSettings: MonthSettings }) {

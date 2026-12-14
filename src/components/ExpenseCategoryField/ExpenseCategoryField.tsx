@@ -1,6 +1,6 @@
 import { useId, useLayoutEffect, useRef, useState } from 'react';
 import type { KeyboardEvent } from 'react';
-import { categoryId, cleanCategory } from './useExpenseCategories';
+import { categoryId, cleanCategory } from '../../utils/categoryNames';
 import styles from './ExpenseCategoryField.module.scss';
 
 interface ExpenseCategoryFieldProps {

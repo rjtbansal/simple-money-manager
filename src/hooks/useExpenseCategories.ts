@@ -1,15 +1,8 @@
 import { useState } from 'react';
+import { categoryId, cleanCategory } from '../utils/categoryNames';
 
 const categoryKeyPrefix = 'money-manager:expense-category:';
 const expenseLedgerKey = /^money-manager:v2:\d{4}-\d{2}:expenses$/;
-
-export function cleanCategory(name: string) {
-  return name.trim().replace(/\s+/g, ' ').normalize();
-}
-
-export function categoryId(name: string) {
-  return cleanCategory(name).toLocaleLowerCase('en-CA');
-}
 
 function readLedgerCategories(saved: string | null): string[] {
   try {

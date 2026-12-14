@@ -1,5 +1,5 @@
-import { MonthPicker } from './MonthPicker';
-import { formatCents } from './money';
+import { formatCents } from '../../utils/money';
+import { MonthPicker } from '../MonthPicker/MonthPicker';
 import styles from './Header.module.scss';
 
 interface HeaderProps {
