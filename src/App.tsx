@@ -4,6 +4,7 @@ import { Ledger } from './Ledger';
 import { totalCents } from './money';
 import { saveSelectedMonth } from './months';
 import type { MonthSettings } from './months';
+import { useExpenseCategories } from './useExpenseCategories';
 import { useLedger } from './useLedger';
 import styles from './App.module.scss';
 
@@ -13,10 +14,11 @@ export function App({ monthSettings }: { monthSettings: MonthSettings }) {
   const [monthSaveFailed, setMonthSaveFailed] = useState(monthSettings.storageFailed);
   const income = useLedger('income', selectedMonth, legacyMonth);
   const expenses = useLedger('expenses', selectedMonth, legacyMonth);
+  const expenseCategories = useExpenseCategories();
   const incomeTotal = totalCents(income.entries);
   const expensesTotal = totalCents(expenses.entries);
   const balance = incomeTotal - expensesTotal;
-  const storageFailed = monthSaveFailed || income.storageFailed || expenses.storageFailed;
+  const storageFailed = monthSaveFailed || income.storageFailed || expenses.storageFailed || expenseCategories.storageFailed;
 
   function selectMonth(month: string) {
     setSelectedMonth(month);
@@ -30,7 +32,14 @@ export function App({ monthSettings }: { monthSettings: MonthSettings }) {
       <main className={styles.main}>
         <div className={styles.ledgers}>
           <Ledger kind="income" key={`income-${selectedMonth}`} entries={income.entries} total={incomeTotal} update={income.update} />
-          <Ledger kind="expenses" key={`expenses-${selectedMonth}`} entries={expenses.entries} total={expensesTotal} update={expenses.update} />
+          <Ledger
+            kind="expenses"
+            key={`expenses-${selectedMonth}`}
+            entries={expenses.entries}
+            total={expensesTotal}
+            update={expenses.update}
+            categories={expenseCategories}
+          />
         </div>
         <p className={styles.storageNote} role="status">
           <span className={styles.deviceIcon} aria-hidden="true" />

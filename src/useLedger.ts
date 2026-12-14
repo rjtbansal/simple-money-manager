@@ -2,7 +2,7 @@ import { useLayoutEffect, useMemo, useState } from 'react';
 import { legacyLedgerKeys, rememberLegacyMonth } from './months';
 
 export type LedgerKind = 'income' | 'expenses';
-export type EntryDraft = { description: string; amount: string };
+export type EntryDraft = { description: string; amount: string; category?: string };
 export type Entry = EntryDraft & { id: string };
 export type UpdateEntries = (revise: (entries: Entry[]) => Entry[]) => void;
 
@@ -18,6 +18,7 @@ function readDraft(value: unknown, index: number): Entry {
     id: String(index),
     description: typeof draft.description === 'string' ? draft.description : '',
     amount: typeof draft.amount === 'string' ? draft.amount : '',
+    category: typeof draft.category === 'string' ? draft.category : undefined,
   };
 }
 
@@ -41,7 +42,7 @@ function loadLedger(key: string, legacyKey: string | null): LedgerState {
 function saveLedger(key: string, entries: Entry[], legacyMonth: string | null): boolean {
   try {
     if (legacyMonth) rememberLegacyMonth(legacyMonth);
-    const drafts = entries.map(({ description, amount }) => ({ description, amount }));
+    const drafts = entries.map(({ description, amount, category }) => ({ description, amount, category }));
     localStorage.setItem(key, JSON.stringify(drafts));
     return true;
   } catch {

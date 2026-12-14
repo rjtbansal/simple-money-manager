@@ -1,6 +1,7 @@
 import { useLayoutEffect, useRef } from 'react';
+import { ExpenseCategoryField } from './ExpenseCategoryField';
 import { formatCents, parseCents } from './money';
-import type { Entry, EntryDraft, LedgerKind, UpdateEntries } from './useLedger';
+import type { Entry, EntryDraft, UpdateEntries } from './useLedger';
 import styles from './Ledger.module.scss';
 
 const labels = {
@@ -8,14 +9,20 @@ const labels = {
   expenses: { title: 'Expenses', item: 'expense', column: 'Expense', placeholder: 'Expense' },
 };
 
-interface LedgerProps {
-  kind: LedgerKind;
+interface LedgerRows {
   entries: Entry[];
   total: bigint;
   update: UpdateEntries;
 }
 
-export function Ledger({ kind, entries, total, update }: LedgerProps) {
+type LedgerProps = LedgerRows & (
+  | { kind: 'income' }
+  | { kind: 'expenses'; categories: { names: string[]; remember: (name: string) => string } }
+);
+
+export function Ledger(props: LedgerProps) {
+  const { kind, entries, total, update } = props;
+  const categories = props.kind === 'expenses' ? props.categories : null;
   const { title, item, column, placeholder } = labels[kind];
   const focusTarget = useRef<string | null>(null);
   const addId = `${kind}-add`;
@@ -59,9 +66,10 @@ export function Ledger({ kind, entries, total, update }: LedgerProps) {
         <div className={styles.columns} aria-hidden="true">
           <span>{column}</span>
           <span>CA $ amount</span>
+          {categories && <span className={styles.categoryHeading}>Expense category</span>}
         </div>
         <div className={styles.entries}>
-          {entries.map(({ id, description, amount }, index) => {
+          {entries.map(({ id, description, amount, category = '' }, index) => {
             const invalid = parseCents(amount) === null;
             const errorId = `${kind}-amount-error-${id}`;
             const number = index + 1;
@@ -78,6 +86,7 @@ export function Ledger({ kind, entries, total, update }: LedgerProps) {
                   onChange={event => editRow(id, 'description', event.currentTarget.value)}
                 />
                 <input
+                  className={styles.amount}
                   aria-label={`${item} amount ${number} in Canadian dollars`}
                   aria-invalid={invalid}
                   aria-describedby={invalid ? errorId : undefined}
@@ -88,6 +97,20 @@ export function Ledger({ kind, entries, total, update }: LedgerProps) {
                   value={amount}
                   onChange={event => editRow(id, 'amount', event.currentTarget.value)}
                 />
+                {categories && (
+                  <div className={styles.category}>
+                    <ExpenseCategoryField
+                      row={number}
+                      value={category}
+                      categories={categories.names}
+                      onChange={value => editRow(id, 'category', value)}
+                      onCommit={value => {
+                        const name = categories.remember(value);
+                        if (name !== category) editRow(id, 'category', name);
+                      }}
+                    />
+                  </div>
+                )}
                 <button
                   className={styles.removeButton}
                   aria-label={`Remove ${item} row ${number}`}
